@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sofía Patiño Portfolio</title>
-<meta name="claude:search" content="Portafolio web interactivo de una comunicadora audiovisual especializada en postproducción, colorización y dirección de arte. Incluye un laboratorio de color donde se arrastra un divisor antes y después y se ajustan exposición, contraste y temperatura, un índice de proyectos y datos de contacto. Estilo cinematográfico oscuro, similar al sitio de un colorista o editor de cine.">
+<meta name="description" content="Portafolio de Sofía Patiño Munevar: postproducción, montaje, colorización y dirección de arte. Videoclips, documental, ficción, graficación y redes sociales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,7 +45,6 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.9;letter-spacin
   <div class="wrap">
     <a class="brand" href="#inicio">SP<span style="color:var(--amber)">/</span>MUNEVAR</a>
     <nav aria-label="Principal"><ul>
-      <li><a href="#laboratorio">Laboratorio</a></li>
       <li><a href="#trabajo">Trabajo</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -96,59 +95,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.9;letter-spacin
   </div>
 </div>
 
-<!-- LAB -->
-<style>
-.lab{padding:110px 0 90px}
-.lab .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
-.lab h2{font-size:clamp(52px,8vw,112px)}
-.lab .head p{max-width:42ch;color:var(--mute)}
-.stage{position:relative;border:1px solid var(--line);background:#000;aspect-ratio:16/9;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#cOrig{clip-path:inset(0 50% 0 0)}
-.split{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--bone);transform:translateX(-1px);pointer-events:none}
-.split b{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--bone);color:var(--ink);transform:translate(-50%,-50%);display:grid;place-items:center;font-size:16px;font-weight:700}
-.tagl,.tagr{position:absolute;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:6px 10px;pointer-events:none}
-.tagl{left:14px}.tagr{right:14px;color:var(--amber)}
-.ctrl{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;margin-top:28px}
-.presets{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-.presets button{background:transparent;color:var(--bone);border:1px solid var(--line);padding:11px 18px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-.presets button:hover{border-color:var(--teal)}
-.presets button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-.sl{display:grid;gap:14px}
-.sl label{display:grid;grid-template-columns:110px 1fr 46px;gap:12px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.sl output{text-align:right;color:var(--bone);font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);outline-offset:6px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--amber);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--amber);border:0;cursor:pointer}
-.note{margin-top:18px;font-size:13px;color:var(--mute)}
-@media(max-width:800px){.lab .head,.ctrl{grid-template-columns:1fr}.sl label{grid-template-columns:90px 1fr 40px}}
-</style>
-<section class="lab" id="laboratorio">
-  <div class="wrap">
-    <div class="head">
-      <h2>Laboratorio<br>de color</h2>
-      <p>Así pienso el color. Arrastra el divisor para comparar la imagen sin corregir con la graduada, elige un look o ajusta cada control a tu gusto.</p>
-    </div>
-    <div class="stage" id="stage" role="img" aria-label="Escena de demostración con divisor antes y después">
-      <canvas id="cGrade" width="960" height="540"></canvas>
-      <canvas id="cOrig" width="960" height="540"></canvas>
-      <div class="split" id="split"><b aria-hidden="true">↔</b></div>
-      <span class="tagl">Sin corregir</span><span class="tagr">Graduado</span>
-    </div>
-    <div class="ctrl">
-      <div>
-        <div class="mono" style="margin-bottom:14px">Looks</div>
-        <div class="presets" id="presets"></div>
-        <p class="note">Escena de demostración generada en el navegador. No es material de un proyecto.</p>
-      </div>
-      <div class="sl" id="sliders"></div>
-    </div>
-  </div>
-</section>
-
 <!-- WORK -->
 <style>
-.work{padding:60px 0 100px;background:var(--ink2);border-block:1px solid var(--line)}
+.work{padding:110px 0 110px;background:var(--ink2);border-block:1px solid var(--line)}
 .work h2{font-size:clamp(52px,8vw,112px);margin-bottom:14px}
 .work .sub{color:var(--mute);max-width:52ch;margin-bottom:50px}
 .pj{border-top:1px solid var(--line)}
@@ -166,7 +115,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pj .body .in{grid-column:2;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
 .sw{aspect-ratio:16/9;border:1px solid var(--line);position:relative;overflow:hidden}
 .sw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.vg video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line)}.vg:has(video:only-child){grid-template-columns:1fr}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.vg.v{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.vg video,.vg iframe{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line);display:block}
+.vg.v video{aspect-ratio:9/16;object-fit:cover}
+.vg.v video.land{grid-column:span 2;aspect-ratio:16/9}
+.vg.one{grid-template-columns:1fr}
+.pj .body .in.wide{grid-template-columns:1fr}
+.pj .body .in.wide .txt{display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pj .body .in.wide .txt p{margin:0}
 .body p{color:var(--mute);margin-bottom:18px;max-width:46ch}
 .body .acts{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--bone);transition:all .2s}
@@ -178,7 +135,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <section class="work" id="trabajo">
   <div class="wrap">
     <h2>Trabajo<br>seleccionado</h2>
-    <p class="sub">Once piezas de montaje, color, graficación, redes y fotografía. Abre cada una para ver de qué se trata y entrar al portfolio completo.</p>
+    <p class="sub">Piezas de montaje, color, graficación, redes y fotografía. Abre cada proyecto para ver los videos.</p>
     <div id="list"></div>
   </div>
 </section>
@@ -250,129 +207,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(tick,42)}
 })();
 
-/* ---------- laboratorio de color ---------- */
-(function(){
-  var W=960,H=540;
-  var base=document.createElement('canvas');base.width=W;base.height=H;
-  var b=base.getContext('2d');
-  // escena plana, estilo log: baja saturación y bajo contraste
-  var sky=b.createLinearGradient(0,0,0,H*.62);
-  sky.addColorStop(0,'#8fa3ad');sky.addColorStop(.55,'#c9c4b4');sky.addColorStop(1,'#e2c9a0');
-  b.fillStyle=sky;b.fillRect(0,0,W,H);
-  var sun=b.createRadialGradient(690,250,4,690,250,150);
-  sun.addColorStop(0,'rgba(255,240,205,1)');sun.addColorStop(.25,'rgba(246,224,180,.75)');sun.addColorStop(1,'rgba(246,224,180,0)');
-  b.fillStyle=sun;b.fillRect(0,0,W,H);
-  function hill(y,amp,col,seed){b.fillStyle=col;b.beginPath();b.moveTo(0,H);for(var x=0;x<=W;x+=12){b.lineTo(x,y+Math.sin(x*.006+seed)*amp+Math.sin(x*.017+seed*2)*amp*.35)}b.lineTo(W,H);b.closePath();b.fill()}
-  hill(300,34,'#8f9a98',1);hill(335,28,'#76847f',3);
-  // ciudad lejana
-  b.fillStyle='#6d7a78';
-  [[60,50],[92,78],[126,40],[160,92],[200,58],[236,70]].forEach(function(r){b.fillRect(r[0],340-r[1],26,r[1]+10)});
-  // agua
-  var wt=b.createLinearGradient(0,372,0,H);wt.addColorStop(0,'#9aa9a6');wt.addColorStop(1,'#5f726f');
-  b.fillStyle=wt;b.fillRect(0,372,W,H-372);
-  b.fillStyle='rgba(240,222,184,.55)';
-  for(var i=0;i<26;i++){b.fillRect(640+Math.sin(i*1.7)*60,380+i*6,90-i*2,2)}
-  // muelle
-  b.fillStyle='#4f5654';b.fillRect(0,420,W*.62,16);
-  for(var p=20;p<W*.62;p+=64){b.fillRect(p,436,8,60)}
-  // figura
-  b.fillStyle='#3d4443';b.beginPath();b.ellipse(430,395,17,12,0,0,7);b.fill();
-  b.fillRect(414,338,32,60);
-  b.fillStyle='#c79a7e';b.beginPath();b.arc(430,326,15,0,7);b.fill();
-  b.fillStyle='#b4563f';b.fillRect(418,350,24,10);b.fillRect(438,356,8,34);
-  // barca verde
-  b.fillStyle='#5f8a6d';b.beginPath();b.moveTo(760,405);b.lineTo(900,405);b.lineTo(870,430);b.lineTo(790,430);b.closePath();b.fill();
-  b.fillStyle='#d3ccba';b.fillRect(826,350,5,55);b.beginPath();b.moveTo(832,352);b.lineTo(880,398);b.lineTo(832,398);b.closePath();b.fill();
-  // aplana como material log
-  var src=b.getImageData(0,0,W,H),sd=src.data;
-  for(var i=0;i<sd.length;i+=4){
-    var r=sd[i]/255,g=sd[i+1]/255,bl=sd[i+2]/255,l=.2126*r+.7152*g+.0722*bl;
-    r=l+(r-l)*.62;g=l+(g-l)*.62;bl=l+(bl-l)*.62;
-    r=(r-.5)*.78+.52;g=(g-.5)*.78+.52;bl=(bl-.5)*.78+.52;
-    sd[i]=r*255;sd[i+1]=g*255;sd[i+2]=bl*255;
-  }
-  b.putImageData(src,0,0);
-  var srcData=b.getImageData(0,0,W,H);
-
-  var cO=document.getElementById('cOrig').getContext('2d');cO.putImageData(srcData,0,0);
-  var cG=document.getElementById('cGrade').getContext('2d');
-  var out=cG.createImageData(W,H);
-
-  var P={
-    'Sin look':{exp:0,con:0,tmp:0,sat:0,sh:[0,0,0],hi:[0,0,0]},
-    'Teal y naranja':{exp:.1,con:.32,tmp:.12,sat:.28,sh:[-.05,.07,.10],hi:[.10,.04,-.07]},
-    'Noir':{exp:-.05,con:.55,tmp:0,sat:-1,sh:[0,0,0],hi:[0,0,0]},
-    'Documental cálido':{exp:.12,con:.16,tmp:.4,sat:.1,sh:[.04,0,-.03],hi:[.06,.03,-.04]},
-    'Frío nocturno':{exp:-.35,con:.38,tmp:-.5,sat:-.05,sh:[-.03,.02,.09],hi:[-.02,.02,.06]}
-  };
-  var S=[
-    {k:'exp',l:'Exposición',min:-1,max:1},
-    {k:'con',l:'Contraste',min:-.5,max:1},
-    {k:'tmp',l:'Temperatura',min:-1,max:1},
-    {k:'sat',l:'Saturación',min:-1,max:1}
-  ];
-  var cur={exp:0,con:0,tmp:0,sat:0,sh:[0,0,0],hi:[0,0,0]};
-  var raf=0;
-  function render(){
-    raf=0;
-    var d=srcData.data,o=out.data,ex=Math.pow(2,cur.exp),ct=1+cur.con,sa=1+cur.sat,tp=cur.tmp,sh=cur.sh,hi=cur.hi;
-    for(var i=0;i<d.length;i+=4){
-      var r=d[i]/255*ex*(1+tp*.22),g=d[i+1]/255*ex,bl=d[i+2]/255*ex*(1-tp*.22);
-      r=(r-.5)*ct+.5;g=(g-.5)*ct+.5;bl=(bl-.5)*ct+.5;
-      var l=.2126*r+.7152*g+.0722*bl;
-      r=l+(r-l)*sa;g=l+(g-l)*sa;bl=l+(bl-l)*sa;
-      var ls=l<0?0:l>1?1:l,wS=(1-ls)*(1-ls),wH=ls*ls;
-      r+=sh[0]*wS+hi[0]*wH;g+=sh[1]*wS+hi[1]*wH;bl+=sh[2]*wS+hi[2]*wH;
-      o[i]=r<0?0:r>1?255:r*255;o[i+1]=g<0?0:g>1?255:g*255;o[i+2]=bl<0?0:bl>1?255:bl*255;o[i+3]=255;
-    }
-    cG.putImageData(out,0,0);
-  }
-  function queue(){if(!raf)raf=requestAnimationFrame(render)}
-
-  var sl=document.getElementById('sliders'),inputs={};
-  S.forEach(function(s){
-    var lab=document.createElement('label'),id='s-'+s.k;
-    lab.setAttribute('for',id);
-    lab.innerHTML='<span>'+s.l+'</span><input type="range" id="'+id+'" min="'+s.min+'" max="'+s.max+'" step="0.01" value="0"><output id="o-'+s.k+'">0</output>';
-    sl.appendChild(lab);
-    var inp=lab.querySelector('input');inputs[s.k]=inp;
-    inp.addEventListener('input',function(){cur[s.k]=parseFloat(inp.value);lab.querySelector('output').textContent=Math.round(cur[s.k]*100);mark(null);queue()});
-  });
-  var pr=document.getElementById('presets');
-  function mark(name){[].forEach.call(pr.children,function(x){x.setAttribute('aria-pressed',x.textContent===name?'true':'false')})}
-  function apply(name){
-    var p=P[name];
-    ['exp','con','tmp','sat'].forEach(function(k){cur[k]=p[k];inputs[k].value=p[k];document.getElementById('o-'+k).textContent=Math.round(p[k]*100)});
-    cur.sh=p.sh;cur.hi=p.hi;mark(name);queue();
-  }
-  Object.keys(P).forEach(function(n){
-    var bt=document.createElement('button');bt.type='button';bt.textContent=n;bt.setAttribute('aria-pressed','false');
-    bt.addEventListener('click',function(){apply(n)});pr.appendChild(bt);
-  });
-  apply('Teal y naranja');
-
-  // divisor
-  var st=document.getElementById('stage'),sp=document.getElementById('split'),co=document.getElementById('cOrig'),drag=false;
-  function setPos(clientX){
-    var r=st.getBoundingClientRect(),pc=Math.max(0,Math.min(100,(clientX-r.left)/r.width*100));
-    sp.style.left=pc+'%';co.style.clipPath='inset(0 '+(100-pc)+'% 0 0)';
-  }
-  st.addEventListener('pointerdown',function(e){drag=true;st.setPointerCapture(e.pointerId);setPos(e.clientX)});
-  st.addEventListener('pointermove',function(e){if(drag)setPos(e.clientX)});
-  st.addEventListener('pointerup',function(){drag=false});
-  st.addEventListener('pointercancel',function(){drag=false});
-  st.setAttribute('tabindex','0');
-  st.addEventListener('keydown',function(e){
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-    var r=st.getBoundingClientRect(),cur2=parseFloat(sp.style.left)||50,nx=cur2+(e.key==='ArrowRight'?4:-4);
-    setPos(r.left+r.width*Math.max(0,Math.min(100,nx))/100);e.preventDefault();
-  });
-})();
-
 /* ---------- proyectos ---------- */
 (function(){
   var CANVA='https://www.canva.com/design/DAHCKGVRr5Q/R3xq5OWcgjlNf-NJoybwTg/view';
   var VID='https://unisabanaedu-my.sharepoint.com/:v:/g/personal/sofiapamu_unisabana_edu_co/IQBxnHgwncrEQY3izcsjj-CUAVnk1UotiwT4XA0U6f0MQZs?e=7JE6z3';
+  var EMB='https://unisabanaedu-my.sharepoint.com/personal/sofiapamu_unisabana_edu_co/_layouts/15/embed.aspx?UniqueId=';
   var BASE='https://sofia-patino-portfolio.my.canva.site/_assets/video/';
   var J=[
     {t:'Colorización',k:'Videoclip · Color',d:'Corrección y colorización de un videoclip.',vs:['e7690d30529711d3550fecba468b12bb'],g:['#1a0f12','#b0452f','#e8a15a']},
@@ -382,26 +221,32 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     {t:'Montaje y color',k:'Videoclip · Montaje, color',d:'Montaje y color de un videoclip musical.',vs:['fd6e61d87d14a69e636009a2f8753de5'],g:['#0a0c14','#3b3f8c','#e0825a']},
     {t:'Cabezote',k:'Graficación · Motion',d:'Diseño y graficación de un cabezote.',vs:['75412472a44c93192879bfed8d349e99'],g:['#0f0e0b','#7a5a22','#f0c36a']},
     {t:'Cortinillas y banners',k:'Graficación',d:'Piezas gráficas animadas: cortinillas y banners.',vs:['ddc87116c0fb19b8657e76a62f084c56', 'ce9844185e43d77e8e9f31cc3311bb54', '932bb9b7719a3ce3e1ba85a206c5e325', '27493b38be062333c44ed5982e5011c9', '0a7430fa27f10c103e1ccc3d6c917bd5'],g:['#0d0f14','#4a5568','#cfd6e0']},
-    {t:'Hilo Sagrado',k:'Redes sociales · Dirección de arte',d:'Piezas gráficas para las redes sociales de Hilo Sagrado.',vs:['3b671cc89c14bf76f78b1970a10a615d', '7ddfefaa7c1fc280b3114fb9e21c5311', '7a765240d4510bc8edd55e98b71f49ce', '176b57de860fe7fa936a2de430439c17', 'a0a2d9b827a783db979bb2965aa9dd2a', '438877543efdf676b26142bfd80cea07', '74695457812a3b7ba856e277615faa69', '91a390f941b01737124ed05fd1263895'],g:['#120f0b','#8c3b2b','#d8b46a']},
-    {t:'Marolo y adidas',k:'Redes sociales',d:'Piezas para redes sociales de Marolo y adidas.',vs:['977ebbcafd5e0be33520de0bd7c75e34', '59f20c654d08f5370d0ea4e0e7c7a1a8', 'a41c548e6da12f54fb7c6a368fe5e4a8'],g:['#0b0b0c','#3c3c40','#f1f1ef']},
+    {t:'Hilo Sagrado',soc:1,k:'Redes sociales · Dirección de arte',d:'Piezas gráficas para las redes sociales de Hilo Sagrado.',vs:['3b671cc89c14bf76f78b1970a10a615d', '7ddfefaa7c1fc280b3114fb9e21c5311', '7a765240d4510bc8edd55e98b71f49ce', '176b57de860fe7fa936a2de430439c17', 'a0a2d9b827a783db979bb2965aa9dd2a', '438877543efdf676b26142bfd80cea07', '74695457812a3b7ba856e277615faa69', '91a390f941b01737124ed05fd1263895'],g:['#120f0b','#8c3b2b','#d8b46a']},
+    {t:'Marolo y adidas',soc:1,k:'Redes sociales',d:'Piezas para redes sociales de Marolo y adidas.',vs:['977ebbcafd5e0be33520de0bd7c75e34', '59f20c654d08f5370d0ea4e0e7c7a1a8', 'a41c548e6da12f54fb7c6a368fe5e4a8'],g:['#0b0b0c','#3c3c40','#f1f1ef']},
     {t:'Fotografía',k:'Fotografía · Retrato, corporativo',d:'Selección de fotografía de retrato y corporativa.',g:['#101012','#6b6a68','#ece6dc']},
-    {t:'Transportando sueños',k:'Documental · Abril 2026',d:'Documental de abril de 2026. Puedes ver el video completo.',g:['#06080b','#2a4a55','#d89b55'],v:true}
+    {t:'Transportando sueños',emb:'30789c71-ca9d-41c4-8de2-cdcb238fe094',k:'Documental · Abril 2026',d:'Documental de abril de 2026. Puedes ver el video completo.',g:['#06080b','#2a4a55','#d89b55'],v:true}
   ];
   var L=document.getElementById('list');
   J.forEach(function(p,i){
     var n=(i<9?'0':'')+(i+1);
     var el=document.createElement('div');el.className='pj';el.dataset.open='false';
+    var media='';
+    if(p.vs){media='<div class="vg'+(p.soc?' v':(p.vs.length==1?' one':''))+'">'+p.vs.map(function(id){return '<video src="'+BASE+id+'.mp4" muted loop playsinline preload="none" controls></video>'}).join('')+'</div>'}
+    else if(p.emb){media='<div class="vg one"><iframe data-src="'+EMB+p.emb+'&embed=%7B%22ust%22%3Atrue%2C%22hv%22%3A%22CopyEmbedCode%22%7D" allowfullscreen title="Transportando sueños"></iframe></div>'}
+    else{media='<div class="sw" style="background:linear-gradient(115deg,'+p.g[0]+' 0%,'+p.g[1]+' 55%,'+p.g[2]+' 100%)"></div>'}
+    var wide=!!(p.vs||p.emb);
     el.innerHTML='<button type="button" aria-expanded="false" aria-controls="pj'+i+'"><span class="n">'+n+'</span><span class="t">'+p.t+'</span><span class="k">'+p.k+'</span><span class="pl" aria-hidden="true">+</span></button>'+
-    '<div class="body" id="pj'+i+'"><div class="in">'+(p.vs?'<div class="vg">'+p.vs.map(function(id){return '<video src="'+BASE+id+'.mp4" muted loop playsinline preload="none" controls></video>'}).join('')+'</div>':'<div class="sw" style="background:linear-gradient(115deg,'+p.g[0]+' 0%,'+p.g[1]+' 55%,'+p.g[2]+' 100%)"></div>')+'<div><p>'+p.d+'</p><div class="acts">'+(p.v?'<a class="btn p" href="'+VID+'" target="_blank" rel="noopener">Ver video completo</a>':'')+'<a class="btn'+(p.v?'':' p')+'" href="'+CANVA+'" target="_blank" rel="noopener">Ver en el portfolio</a></div></div></div></div>';
+    '<div class="body" id="pj'+i+'"><div class="in'+(wide?' wide':'')+'">'+media+'<div class="txt"><p>'+p.d+'</p><div class="acts">'+(p.v?'<a class="btn p" href="'+VID+'" target="_blank" rel="noopener">Abrir video en pantalla completa</a>':'')+'<a class="btn'+(p.v?'':' p')+'" href="'+CANVA+'" target="_blank" rel="noopener">Ver en el portfolio</a></div></div></div></div>';
+    [].forEach.call(el.querySelectorAll('.vg.v video'),function(v){v.addEventListener('loadedmetadata',function(){if(v.videoWidth>v.videoHeight)v.classList.add('land')})});
     var btn=el.querySelector('button');
     btn.addEventListener('click',function(){
       var open=el.dataset.open==='true';
       [].forEach.call(L.children,function(o){o.dataset.open='false';o.querySelector('button').setAttribute('aria-expanded','false')});
-      [].forEach.call(L.querySelectorAll('video'),function(v){v.pause()});if(!open){el.dataset.open='true';btn.setAttribute('aria-expanded','true');[].forEach.call(el.querySelectorAll('video'),function(v){v.preload='auto';var q=v.play();if(q&&q.catch)q.catch(function(){})})}
+      [].forEach.call(L.querySelectorAll('video'),function(v){v.pause()});if(!open){el.dataset.open='true';btn.setAttribute('aria-expanded','true');[].forEach.call(el.querySelectorAll('iframe[data-src]'),function(f){f.src=f.dataset.src;f.removeAttribute('data-src')});[].forEach.call(el.querySelectorAll('video'),function(v){v.preload='auto';var q=v.play();if(q&&q.catch)q.catch(function(){})})}
     });
     L.appendChild(el);
   });
-  L.children[L.children.length-1].dataset.open='true';
+  L.children[L.children.length-1].dataset.open='true';[].forEach.call(L.children[L.children.length-1].querySelectorAll('iframe[data-src]'),function(f){f.src=f.dataset.src;f.removeAttribute('data-src')});
   L.children[L.children.length-1].querySelector('button').setAttribute('aria-expanded','true');
 })();
 </script>
