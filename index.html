@@ -166,6 +166,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pj .body .in{grid-column:2;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
 .sw{aspect-ratio:16/9;border:1px solid var(--line);position:relative;overflow:hidden}
 .sw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.vg video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line)}.vg:has(video:only-child){grid-template-columns:1fr}
 .body p{color:var(--mute);margin-bottom:18px;max-width:46ch}
 .body .acts{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--bone);transition:all .2s}
@@ -372,16 +373,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 (function(){
   var CANVA='https://www.canva.com/design/DAHCKGVRr5Q/R3xq5OWcgjlNf-NJoybwTg/view';
   var VID='https://unisabanaedu-my.sharepoint.com/:v:/g/personal/sofiapamu_unisabana_edu_co/IQBxnHgwncrEQY3izcsjj-CUAVnk1UotiwT4XA0U6f0MQZs?e=7JE6z3';
+  var BASE='https://sofia-patino-portfolio.my.canva.site/_assets/video/';
   var J=[
-    {t:'Colorización',k:'Videoclip · Color',d:'Corrección y colorización de un videoclip.',g:['#1a0f12','#b0452f','#e8a15a']},
-    {t:'Montaje y color',k:'Docucorto · Montaje, color',d:'Montaje y corrección de color de un corto documental.',g:['#101312','#5d7366','#d9c9a3']},
-    {t:'Montaje y color',k:'Cortometraje ficción · Montaje, color',d:'Montaje y color de un cortometraje de ficción.',g:['#0c1116','#2c5d73','#e8b27a']},
-    {t:'Florence Thomas',k:'Cubrimiento · Montaje, cámara, color',d:'Cubrimiento audiovisual sobre Florence Thomas, con cámara, montaje y color.',g:['#14100d','#8a6a4a','#e9d7b5']},
-    {t:'Montaje y color',k:'Videoclip · Montaje, color',d:'Montaje y color de un videoclip musical.',g:['#0a0c14','#3b3f8c','#e0825a']},
-    {t:'Cabezote',k:'Graficación · Motion',d:'Diseño y graficación de un cabezote.',g:['#0f0e0b','#7a5a22','#f0c36a']},
-    {t:'Cortinillas y banners',k:'Graficación',d:'Piezas gráficas animadas: cortinillas y banners.',g:['#0d0f14','#4a5568','#cfd6e0']},
-    {t:'Hilo Sagrado',k:'Redes sociales · Dirección de arte',d:'Piezas gráficas para las redes sociales de Hilo Sagrado.',g:['#120f0b','#8c3b2b','#d8b46a']},
-    {t:'Marolo y adidas',k:'Redes sociales',d:'Piezas para redes sociales de Marolo y adidas.',g:['#0b0b0c','#3c3c40','#f1f1ef']},
+    {t:'Colorización',k:'Videoclip · Color',d:'Corrección y colorización de un videoclip.',vs:['e7690d30529711d3550fecba468b12bb'],g:['#1a0f12','#b0452f','#e8a15a']},
+    {t:'Montaje y color',k:'Docucorto · Montaje, color',d:'Montaje y corrección de color de un corto documental.',vs:['27d2146302c8a938fdecd06290770315'],g:['#101312','#5d7366','#d9c9a3']},
+    {t:'Montaje y color',k:'Cortometraje ficción · Montaje, color',d:'Montaje y color de un cortometraje de ficción.',vs:['717a6b886b67aecef4ef28fb34bf1f7b'],g:['#0c1116','#2c5d73','#e8b27a']},
+    {t:'Florence Thomas',k:'Cubrimiento · Montaje, cámara, color',d:'Cubrimiento audiovisual sobre Florence Thomas, con cámara, montaje y color.',vs:['68b11f4a7dc2ebbc3e9022eae1495c65'],g:['#14100d','#8a6a4a','#e9d7b5']},
+    {t:'Montaje y color',k:'Videoclip · Montaje, color',d:'Montaje y color de un videoclip musical.',vs:['fd6e61d87d14a69e636009a2f8753de5'],g:['#0a0c14','#3b3f8c','#e0825a']},
+    {t:'Cabezote',k:'Graficación · Motion',d:'Diseño y graficación de un cabezote.',vs:['75412472a44c93192879bfed8d349e99'],g:['#0f0e0b','#7a5a22','#f0c36a']},
+    {t:'Cortinillas y banners',k:'Graficación',d:'Piezas gráficas animadas: cortinillas y banners.',vs:['ddc87116c0fb19b8657e76a62f084c56', 'ce9844185e43d77e8e9f31cc3311bb54', '932bb9b7719a3ce3e1ba85a206c5e325', '27493b38be062333c44ed5982e5011c9', '0a7430fa27f10c103e1ccc3d6c917bd5'],g:['#0d0f14','#4a5568','#cfd6e0']},
+    {t:'Hilo Sagrado',k:'Redes sociales · Dirección de arte',d:'Piezas gráficas para las redes sociales de Hilo Sagrado.',vs:['3b671cc89c14bf76f78b1970a10a615d', '7ddfefaa7c1fc280b3114fb9e21c5311', '7a765240d4510bc8edd55e98b71f49ce', '176b57de860fe7fa936a2de430439c17', 'a0a2d9b827a783db979bb2965aa9dd2a', '438877543efdf676b26142bfd80cea07', '74695457812a3b7ba856e277615faa69', '91a390f941b01737124ed05fd1263895'],g:['#120f0b','#8c3b2b','#d8b46a']},
+    {t:'Marolo y adidas',k:'Redes sociales',d:'Piezas para redes sociales de Marolo y adidas.',vs:['977ebbcafd5e0be33520de0bd7c75e34', '59f20c654d08f5370d0ea4e0e7c7a1a8', 'a41c548e6da12f54fb7c6a368fe5e4a8'],g:['#0b0b0c','#3c3c40','#f1f1ef']},
     {t:'Fotografía',k:'Fotografía · Retrato, corporativo',d:'Selección de fotografía de retrato y corporativa.',g:['#101012','#6b6a68','#ece6dc']},
     {t:'Transportando sueños',k:'Documental · Abril 2026',d:'Documental de abril de 2026. Puedes ver el video completo.',g:['#06080b','#2a4a55','#d89b55'],v:true}
   ];
@@ -390,12 +392,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var n=(i<9?'0':'')+(i+1);
     var el=document.createElement('div');el.className='pj';el.dataset.open='false';
     el.innerHTML='<button type="button" aria-expanded="false" aria-controls="pj'+i+'"><span class="n">'+n+'</span><span class="t">'+p.t+'</span><span class="k">'+p.k+'</span><span class="pl" aria-hidden="true">+</span></button>'+
-    '<div class="body" id="pj'+i+'"><div class="in"><div class="sw" style="background:linear-gradient(115deg,'+p.g[0]+' 0%,'+p.g[1]+' 55%,'+p.g[2]+' 100%)"></div><div><p>'+p.d+'</p><div class="acts">'+(p.v?'<a class="btn p" href="'+VID+'" target="_blank" rel="noopener">Ver video completo</a>':'')+'<a class="btn'+(p.v?'':' p')+'" href="'+CANVA+'" target="_blank" rel="noopener">Ver en el portfolio</a></div></div></div></div>';
+    '<div class="body" id="pj'+i+'"><div class="in">'+(p.vs?'<div class="vg">'+p.vs.map(function(id){return '<video src="'+BASE+id+'.mp4" muted loop playsinline preload="none" controls></video>'}).join('')+'</div>':'<div class="sw" style="background:linear-gradient(115deg,'+p.g[0]+' 0%,'+p.g[1]+' 55%,'+p.g[2]+' 100%)"></div>')+'<div><p>'+p.d+'</p><div class="acts">'+(p.v?'<a class="btn p" href="'+VID+'" target="_blank" rel="noopener">Ver video completo</a>':'')+'<a class="btn'+(p.v?'':' p')+'" href="'+CANVA+'" target="_blank" rel="noopener">Ver en el portfolio</a></div></div></div></div>';
     var btn=el.querySelector('button');
     btn.addEventListener('click',function(){
       var open=el.dataset.open==='true';
       [].forEach.call(L.children,function(o){o.dataset.open='false';o.querySelector('button').setAttribute('aria-expanded','false')});
-      if(!open){el.dataset.open='true';btn.setAttribute('aria-expanded','true')}
+      [].forEach.call(L.querySelectorAll('video'),function(v){v.pause()});if(!open){el.dataset.open='true';btn.setAttribute('aria-expanded','true');[].forEach.call(el.querySelectorAll('video'),function(v){v.preload='auto';var q=v.play();if(q&&q.catch)q.catch(function(){})})}
     });
     L.appendChild(el);
   });
